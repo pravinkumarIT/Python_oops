@@ -31,27 +31,33 @@ class Employee:
 
 
 class Developer(Employee):
+    def __init__(self, name, basic_salary):
+        super().__init__(name, basic_salary)
+
     def calculate_salary(self):
-        bonus = self.basic_salary * 20 / 100
-        return self.basic_salary + bonus
+        return self.basic_salary + self.basic_salary * 20 / 100
 
 
 class Manager(Employee):
+    def __init__(self, name, basic_salary):
+        super().__init__(name, basic_salary)
+
     def calculate_salary(self):
-        bonus = self.basic_salary * 30 / 100
-        return self.basic_salary + bonus
+        return self.basic_salary + self.basic_salary * 30 / 100
 
 
 class Intern(Employee):
+    def __init__(self, name, basic_salary):
+        super().__init__(name, basic_salary)
+
     def calculate_salary(self):
         return self.basic_salary + 2000
 
 
-e1 = Developer("Arun", 50000)
-e2 = Manager("Priya", 80000)
-e3 = Intern("Karthik", 10000)
+developer = Developer("Arun", 50000)
+manager = Manager("Priya", 80000)
+intern = Intern("Karthik", 10000)
 
-employees = [e1, e2, e3]
-
-for e in employees:
-    print(e.name, "salary:", e.calculate_salary())
+print(developer.name, "salary:", developer.calculate_salary())
+print(manager.name, "salary:", manager.calculate_salary())
+print(intern.name, "salary:", intern.calculate_salary())
